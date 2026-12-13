@@ -1,0 +1,61 @@
+// Colors, Shadows, Borders
+
+$background-primary: var(--color-background-primary);
+$background-primary-transparent: var(--color-background-primary-transparent);
+$background-secondary: var(--color-background-secondary);
+$background-accent: var(--color-background-accent);
+$secondary: var(--color-secondary);
+$primary: var(--color-primary);
+$accent: var(--color-accent);
+$text-light: var(--color-text-light);
+$text-dark: var(--color-text-dark);
+$shadow: var(--color-shadow);
+
+$shadow-header: drop-shadow($text-dark -2px -2px 1px) drop-shadow($background-accent -0.1rem -0.1rem 5rem) drop-shadow($background-accent 0.1rem 0.1rem 5rem);
+$shadow-default: drop-shadow($shadow 0 0.2rem 0.2rem) drop-shadow($shadow 0 -0.2rem 0.2rem);
+$shadow-subtle: drop-shadow($shadow 0 0.2rem 0.2rem);
+$shadow-secondary: drop-shadow($secondary 0 0.2rem 0.2rem) drop-shadow($secondary 0 -0.2rem 0.2rem);
+$shadow-primary: drop-shadow($primary 0 0.2rem 0.2rem) drop-shadow($primary 0 -0.2rem 0.2rem);
+$shadow-accent: drop-shadow($accent 0 0.2rem 0.2rem) drop-shadow($accent 0 -0.2rem 0.2rem);
+$border-bottom: 0.5rem 0.5rem 2rem 2rem;
+$border-top: 2rem 2rem 0.5rem 0.5rem;
+
+// Fontsize and Lineheight
+
+$fontsize-xxs: 0.8rem;
+$fontsize-xs: 1rem;
+$fontsize-s: 1.3rem;
+$fontsize-m: 1.5rem;
+$fontsize-l: 2rem;
+$fontsize-xl: 2.5rem;
+$fontsize-xxl: 3rem;
+
+$lineheight-xxs: 1.3rem;
+$lineheight-xs: 1.5rem;
+$lineheight-s: 1.8rem;
+$lineheight-m: 2rem;
+$lineheight-l: 2.5rem;
+$lineheight-xl: 3rem;
+$lineheight-xxl: 4rem;
+
+// Breakpoints
+
+$mobile-small: 561px;
+$mobile-medium: 761px;
+$tablet: 991px;
+$small-desktop: 1281px;
+$medium-desktop: 1501px;
+$large-desktop: 1921px;
+$huge-desktop: 2250px;
+
+// Layout
+
+$spacing-01: 0.3rem;
+$spacing-02: 0.5rem;
+$spacing-03: 0.8rem;
+$spacing-04: 1rem;
+$spacing-05: 2rem;
+
+$layout-01: 3rem;
+$layout-02: 5rem;
+$layout-03: 10rem;
