@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - projects/pumpkin-library/package.json
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.value }}
+      exists: ${{ steps.exists.outputs.value }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Read library version
+        id: version
+        run: echo "value=$(node -p "require('./projects/pumpkin-library/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Check for existing release
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.version.outputs.value }}" > /dev/null 2>&1; then
+            echo "value=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  release:
+    needs: check
+    if: needs.check.outputs.exists == 'false'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build library
+        run: npx ng build
+
+      - name: Pack library
+        working-directory: dist/pumpkin-library
+        run: npm pack
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ needs.check.outputs.version }}" \
+            "dist/pumpkin-library/pumpkin-library-${{ needs.check.outputs.version }}.tgz" \
+            --target "${{ github.sha }}" \
+            --title "v${{ needs.check.outputs.version }}" \
+            --generate-notes
