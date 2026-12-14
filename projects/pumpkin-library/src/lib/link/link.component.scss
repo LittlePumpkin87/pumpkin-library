@@ -36,6 +36,7 @@
   transform: translateY(0);
   filter: $shadow-subtle;
   background-color: $primary;
+  color: $secondary;
   padding: 1rem 2rem;
   @include border-elipse($primary);
   @include transition(all, 100ms, linear);

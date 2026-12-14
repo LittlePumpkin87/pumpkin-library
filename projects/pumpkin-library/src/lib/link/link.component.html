@@ -1,30 +1,49 @@
 <ng-template #content>
   @if (variant() === 'icon') {
-  <pumpkin-lib-icon [iconName]="item().icon?.name" [iconPrefix]="item().icon?.prefix || 'fas'"
-    [color]="item().icon?.color"></pumpkin-lib-icon>
+    <pumpkin-lib-icon
+      [iconName]="item().icon?.name"
+      [iconPrefix]="item().icon?.prefix || 'fas'"
+      [color]="item().icon?.color"
+    ></pumpkin-lib-icon>
   } @else {
-  @if (item().icon && iconPosition() === 'left') {
-  <pumpkin-lib-icon [iconName]="item().icon?.name" [iconPrefix]="item().icon?.prefix || 'fas'"
-    [color]="item().icon?.color"></pumpkin-lib-icon>
-  }
-  {{ item().label }}
-  @if (item().icon && iconPosition() === 'right') {
-  <pumpkin-lib-icon [iconName]="item().icon?.name" [iconPrefix]="item().icon?.prefix || 'fas'"
-    [color]="item().icon?.color"></pumpkin-lib-icon>
-  }
+    @if (item().icon && iconPosition() === 'left') {
+      <pumpkin-lib-icon
+        [iconName]="item().icon?.name"
+        [iconPrefix]="item().icon?.prefix || 'fas'"
+        [color]="item().icon?.color"
+      ></pumpkin-lib-icon>
+    }
+    {{ item().label }}
+    @if (item().icon && iconPosition() === 'right') {
+      <pumpkin-lib-icon
+        [iconName]="item().icon?.name"
+        [iconPrefix]="item().icon?.prefix || 'fas'"
+        [color]="item().icon?.color"
+      ></pumpkin-lib-icon>
+    }
   }
 </ng-template>
 
 @if (item().type === 'internal') {
-<a [class]="variant()" [routerLink]="item().href" [fragment]="item().fragment" [target]="'_self'"
-  [attr.aria-label]="variant() === 'icon' ? item().label : null"
-  [attr.title]="variant() === 'icon' ? item().label : null">
-  <ng-container *ngTemplateOutlet="content" />
-</a>
+  <a
+    [class]="variant()"
+    [routerLink]="item().href"
+    [fragment]="item().fragment"
+    [target]="'_self'"
+    [attr.aria-label]="variant() === 'icon' ? item().label : null"
+    [attr.title]="variant() === 'icon' ? item().label : null"
+  >
+    <ng-container *ngTemplateOutlet="content" />
+  </a>
 } @else {
-<a [class]="variant()" [attr.href]="item().href" [target]="'_blank'" rel="noopener noreferrer"
-  [attr.aria-label]="variant() === 'icon' ? item().label : null"
-  [attr.title]="variant() === 'icon' ? item().label : null">
-  <ng-container *ngTemplateOutlet="content" />
-</a>
+  <a
+    [class]="variant()"
+    [attr.href]="item().href"
+    [target]="'_blank'"
+    rel="noopener noreferrer"
+    [attr.aria-label]="variant() === 'icon' ? item().label : null"
+    [attr.title]="variant() === 'icon' ? item().label : null"
+  >
+    <ng-container *ngTemplateOutlet="content" />
+  </a>
 }
