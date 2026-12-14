@@ -62,3 +62,13 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Third-party licenses
+
+### Font Awesome Free
+
+The icon component uses Font Awesome Free 7.2.0, Copyright Fonticons, Inc. (`https://fontawesome.com`). This package includes its web fonts in `fonts/` and its Sass sources in `fontawesome/`.
+
+Font Awesome Free is licensed under CC BY 4.0 (icons), SIL OFL 1.1 (fonts) and MIT (code). The full license text is at `https://fontawesome.com/license/free`. Attribution is kept in the header comments of the included files; do not remove them.
+
+Brand icons (`fab`) are trademarks of their respective owners. Use them only to refer to the company, product or service they represent.
