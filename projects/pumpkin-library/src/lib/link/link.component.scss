@@ -16,6 +16,15 @@
   width: fit-content;
   @include flex(row, space-between, center);
   @include typography-s;
+  color: inherit;
+}
+
+.inline {
+  color: inherit;
+  text-decoration: underline;
+  &:hover {
+    text-underline-offset: 0.25rem;
+  }
 }
 
 .text {
@@ -36,7 +45,7 @@
   transform: translateY(0);
   filter: $shadow-subtle;
   background-color: $primary;
-  color: $secondary;
+  color: $text-light;
   padding: 1rem 2rem;
   @include border-elipse($primary);
   @include transition(all, 100ms, linear);
@@ -50,6 +59,7 @@
 .button-secondary {
   transform: translateY(0);
   filter: $shadow-subtle;
+  color: $text-dark;
   background-color: transparent;
   padding: 1rem 2rem;
   @include border-elipse($primary);
@@ -63,4 +73,5 @@
 
 .icon {
   font-size: 2rem;
+  color: inherit;
 }

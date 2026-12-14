@@ -1,0 +1,83 @@
+<main>
+  <h1>Pumpkin Design Library Showcase</h1>
+
+  <section>
+    <h2>Color Variables</h2>
+    <p>Pick a color to try it on this page. Changes reset on reload.</p>
+
+    <div class="row">
+      @for (color of colors; track color) {
+        <figure>
+          <div
+            class="color-square"
+            [style.background-color]="'var(--color-' + color + ')'"
+          ></div>
+          <figcaption>--color-{{ color }}</figcaption>
+          <div class="picker">
+            @if (color !== 'background-primary-transparent') {
+              <input
+                #picker
+                type="color"
+                [attr.aria-label]="'--color-' + color"
+                [value]="values()[color]"
+                (input)="setColor(color, picker.value)"
+              />
+            }
+            <code>{{ values()[color] }}</code>
+          </div>
+        </figure>
+      }
+    </div>
+
+    <div class="actions">
+      <button
+        type="button"
+        (click)="copyRoot()">
+        Copy :root block
+      </button>
+      <output>
+        @if (copied()) {
+          Copied to clipboard
+        }
+      </output>
+    </div>
+  </section>
+
+  <section>
+    <h2>Icon</h2>
+
+    <div class="row">
+      @for (icon of icons; track icon.prefix) {
+        <figure>
+          <pumpkin-lib-icon
+            [iconName]="icon.name"
+            [iconPrefix]="icon.prefix"
+          />
+          <figcaption>{{ icon.prefix }} · {{ icon.name }}</figcaption>
+        </figure>
+      }
+    </div>
+  </section>
+
+  <section>
+    <h2>Link</h2>
+
+    @for (variant of variants; track variant) {
+      <h3>variant="{{ variant }}"</h3>
+
+      <div class="row">
+        @for (link of links; track link.title) {
+          @if (variant !== 'icon' || link.item.icon) {
+            <figure>
+              <pumpkin-lib-link
+                [item]="link.item"
+                [variant]="variant"
+              />
+              <figcaption>{{ link.title }}</figcaption>
+            </figure>
+          }
+        }
+      </div>
+    }
+  </section>
+</main>
