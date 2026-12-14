@@ -49,7 +49,7 @@ jobs:
         run: npm ci
 
       - name: Build library
-        run: npx ng build
+        run: npx ng build pumpkin-library
 
       - name: Pack library
         working-directory: dist/pumpkin-library
