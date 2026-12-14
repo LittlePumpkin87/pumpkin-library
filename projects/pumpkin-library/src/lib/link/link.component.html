@@ -1,76 +1,30 @@
-@if (item()?.isInternal) {
-  <a
-    [ngClass]="[
-      item()?.link_style || 'link',
-      item()?.button_style ? item()?.link_style + '--' + item()?.button_style : '',
-    ]"
-    [routerLink]="item()?.href"
-    [fragment]="item()?.fragment"
-    [target]="'_self'"
-    [attr.aria-label]="item()?.link_style === 'icon' ? item()?.label : null"
-    [attr.title]="item()?.link_style === 'icon' ? item()?.label : null"
-  >
-    @if (item()?.icon?.name && item()?.icon_position === 'left' && item()?.link_style !== 'icon') {
-      <pumpkin-lib-icon
-        [iconName]="item()?.icon?.name"
-        [iconPrefix]="item()?.icon?.prefix || 'fas'"
-        [color]="item()?.icon?.color"
-      ></pumpkin-lib-icon>
-    }
-    @if (item()?.link_style !== 'icon') {
-      {{ item()?.label }}
-    }
-    @if (item()?.link_style === 'icon') {
-      <pumpkin-lib-icon
-        [iconName]="item()?.icon?.name"
-        [iconPrefix]="item()?.icon?.prefix || 'fas'"
-        [color]="item()?.icon?.color"
-      ></pumpkin-lib-icon>
-    }
+<ng-template #content>
+  @if (variant() === 'icon') {
+  <pumpkin-lib-icon [iconName]="item().icon?.name" [iconPrefix]="item().icon?.prefix || 'fas'"
+    [color]="item().icon?.color"></pumpkin-lib-icon>
+  } @else {
+  @if (item().icon && iconPosition() === 'left') {
+  <pumpkin-lib-icon [iconName]="item().icon?.name" [iconPrefix]="item().icon?.prefix || 'fas'"
+    [color]="item().icon?.color"></pumpkin-lib-icon>
+  }
+  {{ item().label }}
+  @if (item().icon && iconPosition() === 'right') {
+  <pumpkin-lib-icon [iconName]="item().icon?.name" [iconPrefix]="item().icon?.prefix || 'fas'"
+    [color]="item().icon?.color"></pumpkin-lib-icon>
+  }
+  }
+</ng-template>
 
-    @if (item()?.icon?.name && item()?.icon_position === 'right' && item()?.link_style !== 'icon') {
-      <pumpkin-lib-icon
-        [iconName]="item()?.icon?.name"
-        [iconPrefix]="item()?.icon?.prefix || 'fas'"
-        [color]="item()?.icon?.color"
-      ></pumpkin-lib-icon>
-    }
-  </a>
-} @else if (item()?.isExternal) {
-  <a
-    [ngClass]="[
-      item()?.link_style || 'link',
-      item()?.button_style ? item()?.link_style + '--' + item()?.button_style : '',
-    ]"
-    [attr.href]="item()?.href"
-    [target]="'_blank'"
-    rel="noopener noreferrer"
-    [attr.aria-label]="item()?.link_style === 'icon' ? item()?.label : null"
-    [attr.title]="item()?.link_style === 'icon' ? item()?.label : null"
-  >
-    @if (item()?.icon?.name && item()?.icon_position === 'left' && item()?.link_style !== 'icon') {
-      <pumpkin-lib-icon
-        [iconName]="item()?.icon?.name"
-        [iconPrefix]="item()?.icon?.prefix || 'fas'"
-        [color]="item()?.icon?.color"
-      ></pumpkin-lib-icon>
-    }
-    @if (item()?.link_style !== 'icon') {
-      {{ item()?.label }}
-    }
-    @if (item()?.link_style === 'icon') {
-      <pumpkin-lib-icon
-        [iconName]="item()?.icon?.name"
-        [iconPrefix]="item()?.icon?.prefix || 'fas'"
-        [color]="item()?.icon?.color"
-      ></pumpkin-lib-icon>
-    }
-    @if (item()?.icon?.name && item()?.icon_position === 'right' && item()?.link_style !== 'icon') {
-      <pumpkin-lib-icon
-        [iconName]="item()?.icon?.name"
-        [iconPrefix]="item()?.icon?.prefix || 'fas'"
-        [color]="item()?.icon?.color"
-      ></pumpkin-lib-icon>
-    }
-  </a>
+@if (item().type === 'internal') {
+<a [class]="variant()" [routerLink]="item().href" [fragment]="item().fragment" [target]="'_self'"
+  [attr.aria-label]="variant() === 'icon' ? item().label : null"
+  [attr.title]="variant() === 'icon' ? item().label : null">
+  <ng-container *ngTemplateOutlet="content" />
+</a>
+} @else {
+<a [class]="variant()" [attr.href]="item().href" [target]="'_blank'" rel="noopener noreferrer"
+  [attr.aria-label]="variant() === 'icon' ? item().label : null"
+  [attr.title]="variant() === 'icon' ? item().label : null">
+  <ng-container *ngTemplateOutlet="content" />
+</a>
 }

@@ -1,15 +1,17 @@
-import { Component, input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, computed, input } from '@angular/core';
 import { IconComponent } from 'pumpkin-library/icon';
 import { RouterModule } from '@angular/router';
-import { CTA } from '../interfaces/atom.interface';
+import { CTA, LinkVariant } from '../interfaces/atom.interface';
+import { NgTemplateOutlet } from '@angular/common';
 
 @Component({
   selector: 'pumpkin-lib-link',
-  imports: [CommonModule, IconComponent, RouterModule],
+  imports: [IconComponent, RouterModule, NgTemplateOutlet],
   templateUrl: './link.component.html',
   styleUrls: ['./link.component.scss'],
 })
 export class LinkComponent {
-  item = input<CTA>();
+  item = input.required<CTA>();
+  variant = input<LinkVariant>('text');
+  iconPosition = computed(() => this.item().iconPosition ?? 'right');
 }

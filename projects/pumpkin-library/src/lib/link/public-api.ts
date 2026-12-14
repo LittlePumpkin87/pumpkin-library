@@ -1,2 +1,2 @@
 export * from './link.component';
-export type { CTA } from '../interfaces/atom.interface';
+export type { CTA, LinkVariant } from '../interfaces/atom.interface';

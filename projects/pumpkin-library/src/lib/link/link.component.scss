@@ -2,12 +2,15 @@
 
 :host {
   width: 100%;
+
   @include mobile-medium {
     width: fit-content;
   }
 }
-.textlink,
-.button {
+
+.text,
+.button-secondary,
+.button-primary {
   gap: 0.5rem;
   text-decoration: none;
   width: fit-content;
@@ -15,31 +18,45 @@
   @include typography-s;
 }
 
-.textlink {
+.text {
   ::ng-deep .icon {
     @include transition(all, 200ms, ease-in);
   }
+
   &:hover {
     filter: $shadow-accent;
+
     ::ng-deep .icon {
       transform: translate(0.5rem, 0);
     }
   }
 }
 
-.button {
+.button-primary {
+  transform: translateY(0);
+  filter: $shadow-subtle;
+  background-color: $primary;
+  padding: 1rem 2rem;
+  @include border-elipse($primary);
+  @include transition(all, 100ms, linear);
+
+  &:hover {
+    transform: translateY(5px);
+    filter: none;
+  }
+}
+
+.button-secondary {
   transform: translateY(0);
   filter: $shadow-subtle;
   background-color: transparent;
   padding: 1rem 2rem;
   @include border-elipse($primary);
   @include transition(all, 100ms, linear);
+
   &:hover {
     transform: translateY(5px);
     filter: none;
-  }
-  &--primary {
-    background-color: $primary;
   }
 }
 

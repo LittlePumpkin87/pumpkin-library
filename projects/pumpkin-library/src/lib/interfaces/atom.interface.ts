@@ -1,16 +1,13 @@
 export interface CTA {
-  label?: string;
-  href?: string;
-  target?: '_self' | '_blank';
+  label: string;
+  href: string;
   fragment?: string;
-  isExternal?: boolean;
-  isInternal?: boolean;
+  type: 'internal' | 'external';
   icon?: Icon;
-  icon_position?: 'left' | 'right';
-  link_style?: 'button' | 'icon' | 'text';
-  button_style?: 'primary' | 'secondary';
-  linktype?: string;
+  iconPosition?: 'left' | 'right';
 }
+
+export type LinkVariant = 'text' | 'icon' | 'inline' | 'button-primary' | 'button-secondary';
 
 export interface Icon {
   name: string;
