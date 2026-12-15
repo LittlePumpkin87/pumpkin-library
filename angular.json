@@ -18,18 +18,8 @@
             "assets": [
               {
                 "input": "projects/pumpkin-library/src/lib/shared/",
-                "glob": "_fontawesome.scss",
-                "output": ""
-              },
-              {
-                "input": "projects/pumpkin-library/src/lib/shared/fonts",
                 "glob": "**/*",
-                "output": "fonts"
-              },
-              {
-                "input": "projects/pumpkin-library/src/lib/shared/fontawesome/",
-                "glob": "**/*",
-                "output": "fontawesome"
+                "output": "shared"
               }
             ],
             "stylePreprocessorOptions": {
