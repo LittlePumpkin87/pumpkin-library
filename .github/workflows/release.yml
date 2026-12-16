@@ -39,6 +39,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v5
         with:
@@ -59,8 +61,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          previous=$(git describe --tags --abbrev=0)
+          notes=$(git log "$previous..HEAD" --pretty=format:'### %s%n%n%b')
           gh release create "v${{ needs.check.outputs.version }}" \
             "dist/pumpkin-library/pumpkin-library-${{ needs.check.outputs.version }}.tgz" \
             --target "${{ github.sha }}" \
             --title "v${{ needs.check.outputs.version }}" \
+            --notes "$notes" \
             --generate-notes

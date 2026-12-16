@@ -40,21 +40,6 @@
   }
 }
 
-@keyframes ghost-rips {
-  0% {
-    left: -25px;
-    top: 0px;
-  }
-  50% {
-    left: 20px;
-    top: 15px;
-  }
-  100% {
-    left: 90px;
-    top: 15px;
-  }
-}
-
 @keyframes text-pop-up-top {
   0% {
     transform: translateY(0);
@@ -161,23 +146,5 @@
   }
   100% {
     transform: scale3d(1, 1, 1);
-  }
-}
-
-@keyframes glow-draw {
-  from {
-    stroke-dashoffset: var(--glow-from, 1);
-  }
-  to {
-    stroke-dashoffset: var(--glow-to, 0);
-  }
-}
-
-@keyframes sub-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
   }
 }

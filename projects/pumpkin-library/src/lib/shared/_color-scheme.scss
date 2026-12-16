@@ -1,0 +1,13 @@
+// Dark mode selectors, global stylesheet only
+
+@mixin dark-mode {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      @content;
+    }
+  }
+
+  :root[data-theme='dark'] {
+    @content;
+  }
+}

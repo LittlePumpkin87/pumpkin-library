@@ -1,9 +1,45 @@
+<header class="toolbar">
+  <nav aria-label="Sections">
+    <ul>
+      @for (section of sections; track section.id) {
+        <li><a href="#{{ section.id }}">{{ section.label }}</a></li>
+      }
+    </ul>
+  </nav>
+
+  <button
+    type="button"
+    role="switch"
+    class="theme-switch"
+    [attr.aria-checked]="darkMode()"
+    (click)="toggleTheme()">
+    <span>Dark mode</span>
+    <span class="track" aria-hidden="true">
+      <span class="thumb"></span>
+    </span>
+    <span class="state" aria-hidden="true">{{ darkMode() ? 'On' : 'Off' }}</span>
+  </button>
+</header>
+
 <main>
   <h1>Pumpkin Design Library Showcase</h1>
+  <p>Components, colors and Sass variables of the library. Try how they look before installing.</p>
 
-  <section>
+  <section id="colors">
     <h2>Color Variables</h2>
-    <p>Pick a color to try it on this page. Changes reset on reload.</p>
+    <p>
+      <strong>Overridable: yes.</strong> Library components read the values at runtime, so a
+      change applies to them as well.
+    </p>
+    <p>
+      Each color has two names with the same value: <code>var(--color-primary)</code> in CSS,
+      <code>$primary</code> in SCSS. Text on a colored surface uses the matching
+      <code>text-on-…</code> color, e.g. <code>$text-on-primary</code> on <code>$primary</code>.
+    </p>
+    <p>
+      This page shows the defaults. Pick a color to try it. Changes reset on reload and when
+      switching the theme. The copy button copies the values of the current theme.
+    </p>
 
     <div class="row">
       @for (color of colors; track color) {
@@ -12,9 +48,9 @@
             class="color-square"
             [style.background-color]="'var(--color-' + color + ')'"
           ></div>
-          <figcaption>--color-{{ color }}</figcaption>
+          <figcaption>--color-{{ color }}<br />${{ color }}</figcaption>
           <div class="picker">
-            @if (color !== 'background-primary-transparent') {
+            @if (!withoutPicker.has(color)) {
               <input
                 #picker
                 type="color"
@@ -43,8 +79,145 @@
     </div>
   </section>
 
-  <section>
+  <section id="typography">
+    <h2>Typography</h2>
+    <p>
+      <strong>Overridable: no.</strong> Use as <code>&#64;include typography-m;</code>. Sets
+      <code>font-size</code> and <code>line-height</code>. All but <code>typography-xxs</code> get
+      larger from <code>small-desktop</code> (1281px). Resize the window to see both sizes.
+    </p>
+
+    @for (mixin of typographyMixins; track mixin.name) {
+      <figure class="typography-sample">
+        <p [class]="mixin.name">Pumpkin soup with roasted seeds</p>
+        <figcaption>
+          &#64;include {{ mixin.name }} · below 1281px: {{ mixin.base }} · from 1281px:
+          {{ mixin.desktop }}
+        </figcaption>
+      </figure>
+    }
+  </section>
+
+  <section id="breakpoints">
+    <h2>Breakpoints</h2>
+    <p>
+      <strong>Overridable: no.</strong> Use as <code>&#64;include tablet &#123; … &#125;</code>.
+      Mobile first: the content applies from that width upwards.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Mixin</th>
+          <th scope="col">Variable</th>
+          <th scope="col">From</th>
+          <th scope="col">Media query</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (breakpoint of breakpoints; track breakpoint.name) {
+          <tr>
+            <td><code>{{ breakpoint.name }}</code></td>
+            <td><code>${{ breakpoint.name }}</code></td>
+            <td>{{ breakpoint.minWidth }}</td>
+            <td><code>{{ breakpoint.query }}</code></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section id="sass-variables">
+    <h2>Sass Variables</h2>
+    <p>
+      <strong>Overridable: no.</strong> Use as <code>padding: $spacing-04;</code>. Library
+      components are compiled with these values, so an app cannot change them. The colors inside
+      the shadows follow the color variables above.
+    </p>
+
+    @for (group of sassVariables; track group.title) {
+      <h3>{{ group.title }}</h3>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Variable</th>
+            <th scope="col">Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (variable of group.items; track variable.name) {
+            <tr>
+              <td><code>{{ variable.name }}</code></td>
+              <td><code>{{ variable.value }}</code></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+
+  <section id="mixins">
+    <h2>Mixins</h2>
+    <p>
+      <strong>Overridable: per call.</strong> Use as
+      <code>&#64;include flex(column, flex-start);</code>. Parameters can be left out from the
+      right; then the default applies. Parameters without a default are required.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Mixin</th>
+          <th scope="col">Parameters (default)</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (mixin of mixins; track mixin.name) {
+          <tr>
+            <td><code>{{ mixin.name }}</code></td>
+            <td><code>{{ mixin.params }}</code></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section id="animations">
+    <h2>Animations</h2>
+    <p>Keyframes in <code>shared/_animations.scss</code>, not part of <code>&#64;use 'shared'</code>.</p>
+
+    <ul>
+      @for (animation of animations; track animation) {
+        <li><code>{{ animation }}</code></li>
+      }
+    </ul>
+  </section>
+
+  <section id="icon">
     <h2>Icon</h2>
+    <p>
+      <code>&lt;pumpkin-lib-icon&gt;</code> from <code>pumpkin-library/icon</code>. The icon is
+      hidden from screen readers, so put visible text next to it.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Input</th>
+          <th scope="col">Type</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (input of iconInputs; track input.name) {
+          <tr>
+            <td><code>{{ input.name }}</code></td>
+            <td><code>{{ input.type }}</code></td>
+            <td>{{ input.description }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
 
     <div class="row">
       @for (icon of icons; track icon.prefix) {
@@ -59,8 +232,50 @@
     </div>
   </section>
 
-  <section>
+  <section id="link">
     <h2>Link</h2>
+    <p>
+      <code>&lt;pumpkin-lib-link&gt;</code> from <code>pumpkin-library/link</code>.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Input</th>
+          <th scope="col">Type</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (input of linkInputs; track input.name) {
+          <tr>
+            <td><code>{{ input.name }}</code></td>
+            <td><code>{{ input.type }}</code></td>
+            <td>{{ input.description }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <h3>CTA fields</h3>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Field</th>
+          <th scope="col">Type</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (field of ctaFields; track field.name) {
+          <tr>
+            <td><code>{{ field.name }}</code></td>
+            <td><code>{{ field.type }}</code></td>
+            <td>{{ field.description }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
 
     @for (variant of variants; track variant) {
       <h3>variant="{{ variant }}"</h3>

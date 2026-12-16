@@ -1,17 +1,49 @@
-// Colors, Shadows, Borders
+// Colors: surfaces
 
 $background-primary: var(--color-background-primary);
 $background-primary-transparent: var(--color-background-primary-transparent);
 $background-secondary: var(--color-background-secondary);
 $background-accent: var(--color-background-accent);
-$secondary: var(--color-secondary);
+$surface: var(--color-surface);
+$overlay: var(--color-overlay);
+
+// Colors: text
+
+$text-primary: var(--color-text-primary);
+$text-muted: var(--color-text-muted);
+$text-on-background-secondary: var(--color-text-on-background-secondary);
+$text-on-background-accent: var(--color-text-on-background-accent);
+$text-on-primary: var(--color-text-on-primary);
+$text-on-secondary: var(--color-text-on-secondary);
+$text-on-accent: var(--color-text-on-accent);
+
+// Colors: brand
+
 $primary: var(--color-primary);
+$secondary: var(--color-secondary);
 $accent: var(--color-accent);
-$text-light: var(--color-text-light);
-$text-dark: var(--color-text-dark);
+
+// Colors: lines and states
+
+$border: var(--color-border);
+$border-strong: var(--color-border-strong);
+$focus: var(--color-focus);
 $shadow: var(--color-shadow);
 
-$shadow-header: drop-shadow($text-dark -2px -2px 1px) drop-shadow($background-accent -0.1rem -0.1rem 5rem) drop-shadow($background-accent 0.1rem 0.1rem 5rem);
+// Colors: status
+
+$error: var(--color-error);
+$text-on-error: var(--color-text-on-error);
+$success: var(--color-success);
+$text-on-success: var(--color-text-on-success);
+$warning: var(--color-warning);
+$text-on-warning: var(--color-text-on-warning);
+$info: var(--color-info);
+$text-on-info: var(--color-text-on-info);
+
+// Shadows, Borders
+
+$shadow-header: drop-shadow($text-primary -2px -2px 1px) drop-shadow($background-accent -0.1rem -0.1rem 5rem) drop-shadow($background-accent 0.1rem 0.1rem 5rem);
 $shadow-default: drop-shadow($shadow 0 0.2rem 0.2rem) drop-shadow($shadow 0 -0.2rem 0.2rem);
 $shadow-subtle: drop-shadow($shadow 0 0.2rem 0.2rem);
 $shadow-secondary: drop-shadow($secondary 0 0.2rem 0.2rem) drop-shadow($secondary 0 -0.2rem 0.2rem);

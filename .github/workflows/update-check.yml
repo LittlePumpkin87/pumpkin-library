@@ -1,0 +1,58 @@
+name: Library update check
+
+on:
+  workflow_call:
+    inputs:
+      workspace:
+        description: npm workspace that depends on pumpkin-library, empty if none
+        type: string
+        default: ''
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      WORKSPACE_FLAG: ${{ inputs.workspace && format('-w {0}', inputs.workspace) || '' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Install npm 12
+        run: npm install -g npm@12
+
+      - name: Compare versions
+        id: versions
+        run: |
+          current=$(npm pkg get dependencies.pumpkin-library $WORKSPACE_FLAG | grep -oP 'download/v\K[^/]+')
+          latest=$(gh release view --repo LittlePumpkin87/pumpkin-library --json tagName --jq '.tagName | ltrimstr("v")')
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          echo "branch=pumpkin-library/v$latest" >> "$GITHUB_OUTPUT"
+
+      - name: Check for open update
+        id: open
+        if: steps.versions.outputs.current != steps.versions.outputs.latest
+        run: |
+          if git ls-remote --exit-code --heads origin "${{ steps.versions.outputs.branch }}" > /dev/null; then
+            echo "value=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Update and open pull request
+        if: steps.open.outputs.value == 'false'
+        env:
+          LATEST: ${{ steps.versions.outputs.latest }}
+          BRANCH: ${{ steps.versions.outputs.branch }}
+        run: |
+          npm install "https://github.com/LittlePumpkin87/pumpkin-library/releases/download/v$LATEST/pumpkin-library-$LATEST.tgz" $WORKSPACE_FLAG --package-lock-only
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -am "UPDATE pumpkin-library to v$LATEST"
+          git push origin "$BRANCH"
+          gh pr create --title "UPDATE pumpkin-library to v$LATEST" --body "Release notes: https://github.com/LittlePumpkin87/pumpkin-library/releases/tag/v$LATEST"
