@@ -17,6 +17,10 @@
   @include flex(row, space-between, center);
   @include typography-s;
   color: inherit;
+  &:focus-visible {
+    outline: $secondary 2px solid;
+    outline-offset: $spacing-01;
+  }
 }
 
 .inline {
@@ -24,6 +28,10 @@
   text-decoration: underline;
   &:hover {
     text-underline-offset: 0.25rem;
+  }
+  &:focus-visible {
+    outline: $secondary 2px solid;
+    outline-offset: $spacing-01;
   }
 }
 
@@ -74,4 +82,8 @@
 .icon {
   font-size: 2rem;
   color: inherit;
+  &:focus-visible {
+    outline: $secondary 2px solid;
+    outline-offset: $spacing-01;
+  }
 }
