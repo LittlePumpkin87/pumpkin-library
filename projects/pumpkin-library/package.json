@@ -1,6 +1,6 @@
 {
   "name": "pumpkin-library",
-  "version": "0.0.5",
+  "version": "0.1.0",
   "peerDependencies": {
     "@angular/common": "^22.3.0",
     "@angular/core": "^22.3.0",
