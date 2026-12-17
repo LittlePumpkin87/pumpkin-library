@@ -186,3 +186,42 @@ export const ctaFields: InputReference[] = [
   { name: 'icon', type: 'Icon?', description: '{ name, prefix?, color? }, as on the Icon component' },
   { name: 'iconPosition', type: "'left' | 'right'?", description: 'default right' },
 ];
+
+export const cardsInputs: InputReference[] = [
+  { name: 'items', type: 'Card[]', description: 'cards shown in one row, default []' },
+];
+
+export const cardFields: InputReference[] = [
+  {
+    name: 'variant',
+    type: 'CardVariant',
+    description: "required: 'simple', 'full' or 'contact'",
+  },
+  { name: 'headline', type: 'string?', description: 'all variants' },
+  { name: 'subline', type: 'string?', description: 'full' },
+  { name: 'date', type: 'string?', description: 'full, shown as given' },
+  {
+    name: 'tags',
+    type: 'Tag[]?',
+    description:
+      '{ name, icon }; full. Short labels, e.g. cooking time or category. The icon takes the text color, icon.color is ignored',
+  },
+  {
+    name: 'image',
+    type: 'Image?',
+    description: '{ src, alt }; simple and full. Empty alt for a decorative image',
+  },
+  {
+    name: 'icon',
+    type: 'Icon?',
+    description:
+      '{ name, prefix?, color? }; simple and full, with or instead of an image; contact always. Default prefix far in simple and contact, fas in full',
+  },
+  { name: 'text', type: 'string?', description: 'simple and full, rendered as HTML' },
+  {
+    name: 'cta',
+    type: 'CTA?',
+    description:
+      'simple and contact: href of the whole card, contact also shows the label; full: link below the text',
+  },
+];

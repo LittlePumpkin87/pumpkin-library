@@ -2,7 +2,9 @@
   <nav aria-label="Sections">
     <ul>
       @for (section of sections; track section.id) {
-        <li><a href="#{{ section.id }}">{{ section.label }}</a></li>
+        <li>
+          <a href="#{{ section.id }}">{{ section.label }}</a>
+        </li>
       }
     </ul>
   </nav>
@@ -12,7 +14,8 @@
     role="switch"
     class="theme-switch"
     [attr.aria-checked]="darkMode()"
-    (click)="toggleTheme()">
+    (click)="toggleTheme()"
+  >
     <span>Dark mode</span>
     <span class="track" aria-hidden="true">
       <span class="thumb"></span>
@@ -28,8 +31,8 @@
   <section id="colors">
     <h2>Color Variables</h2>
     <p>
-      <strong>Overridable: yes.</strong> Library components read the values at runtime, so a
-      change applies to them as well.
+      <strong>Overridable: yes.</strong> Library components read the values at runtime, so a change
+      applies to them as well.
     </p>
     <p>
       Each color has two names with the same value: <code>var(--color-primary)</code> in CSS,
@@ -44,10 +47,7 @@
     <div class="row">
       @for (color of colors; track color) {
         <figure>
-          <div
-            class="color-square"
-            [style.background-color]="'var(--color-' + color + ')'"
-          ></div>
+          <div class="color-square" [style.background-color]="'var(--color-' + color + ')'"></div>
           <figcaption>--color-{{ color }}<br />${{ color }}</figcaption>
           <div class="picker">
             @if (!withoutPicker.has(color)) {
@@ -66,11 +66,7 @@
     </div>
 
     <div class="actions">
-      <button
-        type="button"
-        (click)="copyRoot()">
-        Copy :root block
-      </button>
+      <button type="button" (click)="copyRoot()">Copy :root block</button>
       <output>
         @if (copied()) {
           Copied to clipboard
@@ -117,10 +113,16 @@
       <tbody>
         @for (breakpoint of breakpoints; track breakpoint.name) {
           <tr>
-            <td><code>{{ breakpoint.name }}</code></td>
-            <td><code>${{ breakpoint.name }}</code></td>
+            <td>
+              <code>{{ breakpoint.name }}</code>
+            </td>
+            <td>
+              <code>${{ breakpoint.name }}</code>
+            </td>
             <td>{{ breakpoint.minWidth }}</td>
-            <td><code>{{ breakpoint.query }}</code></td>
+            <td>
+              <code>{{ breakpoint.query }}</code>
+            </td>
           </tr>
         }
       </tbody>
@@ -131,8 +133,8 @@
     <h2>Sass Variables</h2>
     <p>
       <strong>Overridable: no.</strong> Use as <code>padding: $spacing-04;</code>. Library
-      components are compiled with these values, so an app cannot change them. The colors inside
-      the shadows follow the color variables above.
+      components are compiled with these values, so an app cannot change them. The colors inside the
+      shadows follow the color variables above.
     </p>
 
     @for (group of sassVariables; track group.title) {
@@ -147,8 +149,12 @@
         <tbody>
           @for (variable of group.items; track variable.name) {
             <tr>
-              <td><code>{{ variable.name }}</code></td>
-              <td><code>{{ variable.value }}</code></td>
+              <td>
+                <code>{{ variable.name }}</code>
+              </td>
+              <td>
+                <code>{{ variable.value }}</code>
+              </td>
             </tr>
           }
         </tbody>
@@ -174,8 +180,12 @@
       <tbody>
         @for (mixin of mixins; track mixin.name) {
           <tr>
-            <td><code>{{ mixin.name }}</code></td>
-            <td><code>{{ mixin.params }}</code></td>
+            <td>
+              <code>{{ mixin.name }}</code>
+            </td>
+            <td>
+              <code>{{ mixin.params }}</code>
+            </td>
           </tr>
         }
       </tbody>
@@ -184,11 +194,15 @@
 
   <section id="animations">
     <h2>Animations</h2>
-    <p>Keyframes in <code>shared/_animations.scss</code>, not part of <code>&#64;use 'shared'</code>.</p>
+    <p>
+      Keyframes in <code>shared/_animations.scss</code>, not part of <code>&#64;use 'shared'</code>.
+    </p>
 
     <ul>
       @for (animation of animations; track animation) {
-        <li><code>{{ animation }}</code></li>
+        <li>
+          <code>{{ animation }}</code>
+        </li>
       }
     </ul>
   </section>
@@ -211,8 +225,12 @@
       <tbody>
         @for (input of iconInputs; track input.name) {
           <tr>
-            <td><code>{{ input.name }}</code></td>
-            <td><code>{{ input.type }}</code></td>
+            <td>
+              <code>{{ input.name }}</code>
+            </td>
+            <td>
+              <code>{{ input.type }}</code>
+            </td>
             <td>{{ input.description }}</td>
           </tr>
         }
@@ -222,10 +240,7 @@
     <div class="row">
       @for (icon of icons; track icon.prefix) {
         <figure>
-          <pumpkin-lib-icon
-            [iconName]="icon.name"
-            [iconPrefix]="icon.prefix"
-          />
+          <pumpkin-lib-icon [iconName]="icon.name" [iconPrefix]="icon.prefix" />
           <figcaption>{{ icon.prefix }} · {{ icon.name }}</figcaption>
         </figure>
       }
@@ -234,9 +249,7 @@
 
   <section id="link">
     <h2>Link</h2>
-    <p>
-      <code>&lt;pumpkin-lib-link&gt;</code> from <code>pumpkin-library/link</code>.
-    </p>
+    <p><code>&lt;pumpkin-lib-link&gt;</code> from <code>pumpkin-library/link</code>.</p>
 
     <table>
       <thead>
@@ -249,8 +262,12 @@
       <tbody>
         @for (input of linkInputs; track input.name) {
           <tr>
-            <td><code>{{ input.name }}</code></td>
-            <td><code>{{ input.type }}</code></td>
+            <td>
+              <code>{{ input.name }}</code>
+            </td>
+            <td>
+              <code>{{ input.type }}</code>
+            </td>
             <td>{{ input.description }}</td>
           </tr>
         }
@@ -269,8 +286,12 @@
       <tbody>
         @for (field of ctaFields; track field.name) {
           <tr>
-            <td><code>{{ field.name }}</code></td>
-            <td><code>{{ field.type }}</code></td>
+            <td>
+              <code>{{ field.name }}</code>
+            </td>
+            <td>
+              <code>{{ field.type }}</code>
+            </td>
             <td>{{ field.description }}</td>
           </tr>
         }
@@ -284,15 +305,72 @@
         @for (link of links; track link.title) {
           @if (variant !== 'icon' || link.item.icon) {
             <figure>
-              <pumpkin-lib-link
-                [item]="link.item"
-                [variant]="variant"
-              />
+              <pumpkin-lib-link [item]="link.item" [variant]="variant" />
               <figcaption>{{ link.title }}</figcaption>
             </figure>
           }
         }
       </div>
+    }
+  </section>
+
+  <section id="cards">
+    <h2>Cards</h2>
+    <p>
+      <code>&lt;pumpkin-lib-cards&gt;</code> from <code>pumpkin-library/cards</code>. Shows a row of
+      cards; each card picks its layout with <code>variant</code>.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Input</th>
+          <th scope="col">Type</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (input of cardsInputs; track input.name) {
+          <tr>
+            <td>
+              <code>{{ input.name }}</code>
+            </td>
+            <td>
+              <code>{{ input.type }}</code>
+            </td>
+            <td>{{ input.description }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <h3>Card fields</h3>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Field</th>
+          <th scope="col">Type</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (field of cardFields; track field.name) {
+          <tr>
+            <td>
+              <code>{{ field.name }}</code>
+            </td>
+            <td>
+              <code>{{ field.type }}</code>
+            </td>
+            <td>{{ field.description }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    @for (group of cardGroups; track group.variant) {
+      <h3>variant="{{ group.variant }}"</h3>
+      <pumpkin-lib-cards [items]="group.items" />
     }
   </section>
 </main>

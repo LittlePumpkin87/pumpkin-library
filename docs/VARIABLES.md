@@ -10,6 +10,7 @@ Everything in `projects/pumpkin-library/src/lib/shared/`. In a stylesheet, `@use
 - [Breakpoints](#breakpoints)
 - [Mixins](#mixins)
 - [Animations](#animations)
+- [Base styles](#base-styles)
 
 ## Colors
 
@@ -172,3 +173,20 @@ Not part of `@use 'shared'`. Load them in the component that uses them: `@use 's
 | `tracking-in` | letter spacing contracts while fading in |
 | `flip-in` | flips in on the horizontal axis |
 | `jello-horizontal` | wobbles |
+
+## Base styles
+
+Resets in `shared/_base.scss`. Not part of `@use 'shared'`. Load them once in the app's global stylesheet: `@use 'shared/base';`.
+
+| Selector | Reset |
+|---|---|
+| `*`, `::before`, `::after` | `box-sizing: border-box`, no margin |
+| `html` | no automatic font enlargement on mobile (`text-size-adjust`) |
+| `body` | `line-height: 1.5`, long words wrap, automatic hyphenation (needs a correct `lang` on `<html>`) |
+| `a` | text color of the parent, underline kept, focus ring in `--color-focus` |
+| `input`, `button`, `textarea`, `select` | font and color of the parent |
+| `button` | no background, border or padding, pointer cursor |
+| `fieldset` | no border or padding |
+| `ul`, `ol` | no bullets, no padding |
+| `table` | collapsed borders |
+| all, with `prefers-reduced-motion: reduce` | animations and transitions end at once, no smooth scrolling |

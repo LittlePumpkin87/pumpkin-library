@@ -1,9 +1,12 @@
 import { afterNextRender, Component, signal } from '@angular/core';
 import { IconComponent } from 'pumpkin-library/icon';
 import { CTA, LinkComponent, LinkVariant } from 'pumpkin-library/link';
+import { Card, CardsComponent } from 'pumpkin-library/cards';
 import {
   animations,
   breakpoints,
+  cardFields,
+  cardsInputs,
   ctaFields,
   iconInputs,
   linkInputs,
@@ -13,7 +16,7 @@ import {
 } from './reference-data';
 
 @Component({
-  imports: [IconComponent, LinkComponent],
+  imports: [IconComponent, LinkComponent, CardsComponent],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -61,6 +64,7 @@ export class App {
     { id: 'animations', label: 'Animations' },
     { id: 'icon', label: 'Icon' },
     { id: 'link', label: 'Link' },
+    { id: 'cards', label: 'Cards' },
   ];
 
   protected readonly typographyMixins = typographyMixins;
@@ -71,6 +75,8 @@ export class App {
   protected readonly iconInputs = iconInputs;
   protected readonly linkInputs = linkInputs;
   protected readonly ctaFields = ctaFields;
+  protected readonly cardsInputs = cardsInputs;
+  protected readonly cardFields = cardFields;
 
   protected readonly values = signal<Record<string, string>>({});
   protected readonly copied = signal(false);
@@ -130,6 +136,71 @@ export class App {
         label: 'GitHub',
         icon: { name: 'github', prefix: 'fab' },
       },
+    },
+  ];
+
+  protected readonly cardGroups: { variant: string; items: Card[] }[] = [
+    {
+      variant: 'simple',
+      items: [
+        {
+          variant: 'simple',
+          headline: 'Pumpkin soup',
+          text: 'Creamy, with roasted seeds.',
+          image: { src: 'https://placehold.co/600x400', alt: '' },
+          cta: { type: 'internal', href: '#cards', label: 'Pumpkin soup' },
+        },
+        {
+          variant: 'simple',
+          headline: 'Favourites',
+          text: 'Recipes you saved.',
+          icon: { name: 'heart' },
+          cta: { type: 'internal', href: '#cards', label: 'Favourites' },
+        },
+      ],
+    },
+    {
+      variant: 'full',
+      items: [
+        {
+          variant: 'full',
+          date: '17.12.2026',
+          subline: '1 serving',
+          headline: 'Sourdough bread',
+          tags: [
+            { name: '75 min', icon: { name: 'clock' } },
+            { name: 'Vegetarian', icon: { name: 'leaf' } },
+            { name: 'Oven', icon: { name: 'fire' } },
+            { name: 'Bread', icon: { name: 'bread-slice' } },
+            { name: 'Contains gluten', icon: { name: 'wheat-awn' } },
+            { name: 'Freezable', icon: { name: 'snowflake' } },
+            { name: 'Sourdough', icon: { name: 'seedling' } },
+            { name: 'Without egg', icon: { name: 'egg' } },
+          ],
+          text: 'Crusty loaf with a long rest in the fridge.',
+          image: { src: 'https://placehold.co/600x400', alt: '' },
+          cta: { type: 'internal', href: '/', label: 'View recipe' },
+        },
+        {
+          variant: 'full',
+          subline: 'Kitchen',
+          headline: 'Shopping list',
+          text: 'Everything you need this week.',
+          icon: { name: 'utensils' },
+          cta: { type: 'internal', href: '/', label: 'Open list' },
+        },
+      ],
+    },
+    {
+      variant: 'contact',
+      items: [
+        {
+          variant: 'contact',
+          headline: 'Email',
+          icon: { name: 'envelope' },
+          cta: { type: 'external', href: 'mailto:hello@example.com', label: 'hello@example.com' },
+        },
+      ],
     },
   ];
 

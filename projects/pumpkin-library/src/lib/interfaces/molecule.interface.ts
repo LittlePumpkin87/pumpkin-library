@@ -1,14 +1,18 @@
-import { CTA, Icon } from './atom.interface';
+import { CTA, Icon, Image } from './atom.interface';
 
 export interface Card {
-  variant: string;
-  icon_variant: boolean;
+  variant: CardVariant;
   headline?: string;
   subline?: string;
   date?: string;
-  imgSrc?: string;
-  imgAlt?: string;
+  tags?: Tag[];
+  image?: Image;
   icon?: Icon;
   text?: string;
   cta?: CTA;
 }
+export interface Tag {
+  name: string;
+  icon: Icon;
+}
+export type CardVariant = 'simple' | 'full' | 'contact';

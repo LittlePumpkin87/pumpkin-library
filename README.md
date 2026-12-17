@@ -28,6 +28,7 @@
 - 28 color tokens as CSS custom properties, with neutral defaults for light and dark
 - Dark mode from the system setting or from `data-theme` on `<html>`
 - Sass variables, typography and breakpoint mixins via `@use 'shared' as *;`
+- Optional base styles (resets) via `@use 'shared/base';`
 - Showcase app with every token, mixin and component, a color picker and a theme switch
 
 <a id="getting-started"></a>
@@ -62,10 +63,13 @@ npm install https://github.com/LittlePumpkin87/pumpkin-library/releases/download
    ]
    ```
 
-2. **Global stylesheet** (`src/styles.scss`): load the default theme, then override what differs. Light goes in `:root`, dark in `@include dark-mode`. When you change a color, also set its `text-on-…` partner, e.g. `--color-text-on-primary` for `--color-primary`.
+2. **Global stylesheet** (`src/styles.scss`): load the default theme and, optionally, the base styles, then override what differs. Light goes in `:root`, dark in `@include dark-mode`. When you change a color, also set its `text-on-…` partner, e.g. `--color-text-on-primary` for `--color-primary`.
+
+   Load `shared/base` only here, not in component stylesheets, or the resets end up in every component. What it resets: [Base styles](docs/VARIABLES.md#base-styles).
 
    ```scss
    @use 'shared/theme';
+   @use 'shared/base';
    @use 'shared' as *;
 
    :root {
@@ -173,7 +177,7 @@ docs/                     # further documentation
 | File | Content |
 |---|---|
 | [`docs/COMPONENTS.md`](docs/COMPONENTS.md) | Inputs, variants and examples of all components |
-| [`docs/VARIABLES.md`](docs/VARIABLES.md) | All colors, Sass variables, mixins, breakpoints and animations |
+| [`docs/VARIABLES.md`](docs/VARIABLES.md) | All colors, Sass variables, mixins, breakpoints, animations and base styles |
 | [`projects/showcase/`](projects/showcase/) | All tokens, mixins, breakpoints and component inputs, live |
 | Showcase (live) | `https://littlepumpkin87.github.io/pumpkin-library/` |
 | [`.github/workflows/release.yml`](.github/workflows/release.yml) | Release on version change |

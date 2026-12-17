@@ -10,6 +10,7 @@
   "exports": {
     ".": "./src/public-api.ts",
     "./icon": "./src/lib/icon/public-api.ts",
-    "./link": "./src/lib/link/public-api.ts"
+    "./link": "./src/lib/link/public-api.ts",
+    "./cards": "./src/lib/cards/public-api.ts"
   }
 }
