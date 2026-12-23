@@ -6,6 +6,7 @@
   box-sizing: border-box;
   margin: 0;
 }
+
 :focus-visible {
   outline: $focus solid 2px;
   outline-offset: $spacing-02;
