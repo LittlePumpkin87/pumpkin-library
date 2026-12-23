@@ -7,10 +7,17 @@ on:
         description: npm workspace that depends on pumpkin-library, empty if none
         type: string
         default: ''
+      directory:
+        description: folder with the package.json that depends on pumpkin-library
+        type: string
+        default: '.'
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.directory }}
     env:
       GH_TOKEN: ${{ github.token }}
       WORKSPACE_FLAG: ${{ inputs.workspace && format('-w {0}', inputs.workspace) || '' }}
