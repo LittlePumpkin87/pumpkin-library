@@ -227,7 +227,7 @@ export class App {
           tags: [
             { name: '75 min', icon: { name: 'clock' } },
             { name: 'Vegetarian', icon: { name: 'leaf' } },
-            { name: 'Oven', icon: { name: 'fire' } }
+            { name: 'Oven', icon: { name: 'fire' } },
           ],
           headline: 'Shopping list',
           text: 'Everything you need this week.',
@@ -303,6 +303,12 @@ export class App {
           subline: 'Print',
           text: 'Wide banner for the market stall, printed on canvas.',
           image: { src: 'https://placehold.co/600x200', alt: '' },
+          cta: {
+            type: 'external',
+            href: 'https://github.com',
+            label: 'Show Website',
+            icon: { name: 'arrow-right' },
+          },
         },
       ],
     },

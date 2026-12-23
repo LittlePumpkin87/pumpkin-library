@@ -71,15 +71,14 @@
             <img class="card-image" [src]="card.image.src" [alt]="card.image.alt" />
           }
         </div>
-        <div class="text-wrapper">
-          @if (card.subline) {
-            <p class="card-subline">{{ card.subline }}</p>
-          }
-          <h4 class="card-headline">{{ card.headline }}</h4>
-          @if (card.cta) {
-            <pumpkin-lib-link class="card-cta" [item]="card.cta"></pumpkin-lib-link>
-          }
-        </div>
+
+        @if (card.subline) {
+          <p class="card-subline">{{ card.subline }}</p>
+        }
+        <h4 class="card-headline">{{ card.headline }}</h4>
+        @if (card.cta) {
+          <pumpkin-lib-link class="card-cta" [item]="card.cta"></pumpkin-lib-link>
+        }
       </div>
     }
   }
