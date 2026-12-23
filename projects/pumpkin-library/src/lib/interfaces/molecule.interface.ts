@@ -15,4 +15,4 @@ export interface Tag {
   name: string;
   icon: Icon;
 }
-export type CardVariant = 'simple' | 'full' | 'contact';
+export type CardVariant = 'simple' | 'full' | 'contact' | 'reference';

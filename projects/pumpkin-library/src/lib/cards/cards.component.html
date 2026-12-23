@@ -34,24 +34,26 @@
     }
     @if (card.variant === 'full') {
       <div class="card full">
-        <div class="visuals-wrapper">
-          @if (card.icon) {
-            <pumpkin-lib-icon
-              class="card-icon"
-              [iconName]="card.icon?.name"
-              [iconPrefix]="card.icon?.prefix || 'fas'"
-              [color]="card.icon?.color"
-            ></pumpkin-lib-icon>
-          }
-          @if (card.image) {
+        @if (card.image) {
+          <div class="visuals-wrapper">
             <img class="card-image" [src]="card.image.src" [alt]="card.image.alt" />
-          }
-        </div>
+          </div>
+        }
+        @if (card.icon) {
+          <pumpkin-lib-icon
+            class="card-icon"
+            [iconName]="card.icon?.name"
+            [iconPrefix]="card.icon?.prefix || 'fas'"
+            [color]="card.icon?.color"
+          ></pumpkin-lib-icon>
+        }
+
         <span class="card-date">{{ card.date }}</span>
         <div class="card-tags">
           @for (tag of card.tags; track $index) {
             <span>{{ tag.name }}</span>
-            <pumpkin-lib-icon [iconName]="tag.icon.name" [iconPrefix]="tag.icon.prefix || 'fas'"> </pumpkin-lib-icon>
+            <pumpkin-lib-icon [iconName]="tag.icon.name" [iconPrefix]="tag.icon.prefix || 'fas'">
+            </pumpkin-lib-icon>
           }
         </div>
         <p class="card-subline">{{ card.subline }}</p>
@@ -60,6 +62,24 @@
         @if (card.cta) {
           <pumpkin-lib-link class="card-cta" [item]="card.cta"></pumpkin-lib-link>
         }
+      </div>
+    }
+    @if (card.variant === 'reference') {
+      <div class="card reference">
+        <div class="visuals-wrapper">
+          @if (card.image) {
+            <img class="card-image" [src]="card.image.src" [alt]="card.image.alt" />
+          }
+        </div>
+        <div class="text-wrapper">
+          @if (card.subline) {
+            <p class="card-subline">{{ card.subline }}</p>
+          }
+          <h4 class="card-headline">{{ card.headline }}</h4>
+          @if (card.cta) {
+            <pumpkin-lib-link class="card-cta" [item]="card.cta"></pumpkin-lib-link>
+          }
+        </div>
       </div>
     }
   }

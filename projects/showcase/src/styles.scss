@@ -1,5 +1,5 @@
 @use 'shared/theme';
-
+@use 'shared/base';
 // Elements
 
 body {
@@ -26,9 +26,15 @@ input {
 }
 
 button {
-    background-color: var(--color-background-accent);
-    padding: 1rem 2rem;
-    color: var(--color-text-on-background-accent);
-    border: none;
-    cursor: pointer;
+  background-color: var(--color-background-accent);
+  padding: 1rem 2rem;
+  color: var(--color-text-on-background-accent);
+  border: none;
+  cursor: pointer;
+}
+
+section {
+  gap: 3rem;
+  display: flex;
+  flex-direction: column;
 }

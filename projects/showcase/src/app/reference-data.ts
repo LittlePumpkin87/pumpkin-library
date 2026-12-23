@@ -195,7 +195,7 @@ export const cardFields: InputReference[] = [
   {
     name: 'variant',
     type: 'CardVariant',
-    description: "required: 'simple', 'full' or 'contact'",
+    description: "required: 'simple', 'full', 'contact' or 'reference'",
   },
   { name: 'headline', type: 'string?', description: 'all variants' },
   { name: 'subline', type: 'string?', description: 'full' },

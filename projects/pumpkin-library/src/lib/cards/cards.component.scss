@@ -68,12 +68,16 @@
       .card-text {
         margin-bottom: 2rem;
       }
+      .card-date {
+        margin: 0.5rem 0;
+      }
       .card-tags {
         @include flex(row, flex-start, center, wrap);
         gap: $spacing-01;
+        margin: 0.5rem 0;
       }
       .visuals-wrapper {
-        height: 10rem;
+        height: 15rem;
       }
       .card-icon {
         font-size: 5rem;
@@ -95,6 +99,21 @@
       &:hover {
         color: $accent;
         filter: $shadow-accent;
+      }
+    }
+    &.reference {
+      cursor: auto;
+      background-color: $surface;
+      text-align: center;
+      @include border-elipse-flip($accent);
+      .text-wrapper {
+        width: 100%;
+        @include flex(column, flex-start);
+        gap: 1rem;
+      }
+      .card-image {
+        height: 15rem;
+        object-fit: contain;
       }
     }
   }
