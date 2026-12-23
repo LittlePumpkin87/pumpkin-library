@@ -6,6 +6,11 @@
   box-sizing: border-box;
   margin: 0;
 }
+:focus-visible {
+  outline: $focus solid 2px;
+  outline-offset: $spacing-02;
+  border-radius: $spacing-01;
+}
 
 html {
   text-size-adjust: 100%;
@@ -20,10 +25,6 @@ body {
 
 a {
   color: inherit;
-  &:focus-visible {
-    outline: $focus solid 2px;
-    outline-offset: $spacing-01;
-  }
 }
 
 input,
