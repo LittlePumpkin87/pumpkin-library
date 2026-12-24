@@ -60,6 +60,12 @@ section {
   gap: 2rem;
 }
 
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
 figure {
   display: flex;
   flex-direction: column;

@@ -2,7 +2,10 @@ import { afterNextRender, Component, signal } from '@angular/core';
 import { IconComponent } from 'pumpkin-library/icon';
 import { CTA, LinkComponent, LinkVariant } from 'pumpkin-library/link';
 import { Card, CardsComponent } from 'pumpkin-library/cards';
+import { AlertItem, Alertbanner } from 'pumpkin-library/alertbanner';
 import {
+  alertItemFields,
+  alertbannerInputs,
   animations,
   breakpoints,
   cardFields,
@@ -16,7 +19,7 @@ import {
 } from './reference-data';
 
 @Component({
-  imports: [IconComponent, LinkComponent, CardsComponent],
+  imports: [IconComponent, LinkComponent, CardsComponent, Alertbanner],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -65,6 +68,7 @@ export class App {
     { id: 'icon', label: 'Icon' },
     { id: 'link', label: 'Link' },
     { id: 'cards', label: 'Cards' },
+    { id: 'alertbanner', label: 'Alertbanner' },
   ];
 
   protected readonly typographyMixins = typographyMixins;
@@ -77,6 +81,8 @@ export class App {
   protected readonly ctaFields = ctaFields;
   protected readonly cardsInputs = cardsInputs;
   protected readonly cardFields = cardFields;
+  protected readonly alertbannerInputs = alertbannerInputs;
+  protected readonly alertItemFields = alertItemFields;
 
   protected readonly values = signal<Record<string, string>>({});
   protected readonly copied = signal(false);
@@ -311,6 +317,28 @@ export class App {
           },
         },
       ],
+    },
+  ];
+
+  protected readonly alerts: { title: string; item: AlertItem }[] = [
+    {
+      title: 'with link',
+      item: {
+        icon: { name: 'circle-info' },
+        headline: 'New recipes',
+        description: 'Ten <strong>pumpkin recipes</strong> were added this week.',
+        cta: { type: 'internal', href: '/', fragment: 'alertbanner', label: 'Show recipes' },
+        closinglabel: 'Close',
+      },
+    },
+    {
+      title: 'without link',
+      item: {
+        icon: { name: 'bell' },
+        headline: 'Maintenance',
+        description: 'The site is offline on Sunday from 2 to 4 am.',
+        closinglabel: 'Close',
+      },
     },
   ];
 

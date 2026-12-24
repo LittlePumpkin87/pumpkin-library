@@ -373,4 +373,68 @@
       <pumpkin-lib-cards [items]="group.items" />
     }
   </section>
+
+  <section id="alertbanner">
+    <h2>Alertbanner</h2>
+    <p>
+      <code>&lt;pumpkin-lib-alertbanner&gt;</code> from <code>pumpkin-library/alertbanner</code>.
+      Closing hides the banner until the page is reloaded.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Input</th>
+          <th scope="col">Type</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (input of alertbannerInputs; track input.name) {
+          <tr>
+            <td>
+              <code>{{ input.name }}</code>
+            </td>
+            <td>
+              <code>{{ input.type }}</code>
+            </td>
+            <td>{{ input.description }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <h3>AlertItem fields</h3>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Field</th>
+          <th scope="col">Type</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (field of alertItemFields; track field.name) {
+          <tr>
+            <td>
+              <code>{{ field.name }}</code>
+            </td>
+            <td>
+              <code>{{ field.type }}</code>
+            </td>
+            <td>{{ field.description }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="stack">
+      @for (alert of alerts; track alert.title) {
+        <figure>
+          <pumpkin-lib-alertbanner [item]="alert.item" />
+          <figcaption>{{ alert.title }}</figcaption>
+        </figure>
+      }
+    </div>
+  </section>
 </main>

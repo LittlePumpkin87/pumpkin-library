@@ -225,3 +225,23 @@ export const cardFields: InputReference[] = [
       'simple and contact: href of the whole card, contact also shows the label; full: link below the text',
   },
 ];
+
+export const alertbannerInputs: InputReference[] = [
+  { name: 'item', type: 'AlertItem', description: 'content of the banner, see the fields below' },
+];
+
+export const alertItemFields: InputReference[] = [
+  {
+    name: 'icon',
+    type: 'Icon?',
+    description: '{ name, prefix? }; default prefix fas, takes the text color',
+  },
+  { name: 'headline', type: 'string', description: 'shown above the text' },
+  { name: 'description', type: 'string', description: 'rendered as HTML' },
+  { name: 'cta', type: 'CTA?', description: 'link below the text' },
+  {
+    name: 'closinglabel',
+    type: 'string?',
+    description: 'accessible name of the close button, e.g. Close',
+  },
+];

@@ -1,6 +1,6 @@
 {
   "name": "pumpkin-library",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "peerDependencies": {
     "@angular/common": "^22.3.0",
     "@angular/core": "^22.3.0",
@@ -11,6 +11,7 @@
     ".": "./src/public-api.ts",
     "./icon": "./src/lib/icon/public-api.ts",
     "./link": "./src/lib/link/public-api.ts",
-    "./cards": "./src/lib/cards/public-api.ts"
+    "./cards": "./src/lib/cards/public-api.ts",
+    "./alertbanner": "./src/lib/alertbanner/public-api.ts"
   }
 }

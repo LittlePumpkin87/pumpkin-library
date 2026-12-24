@@ -1,0 +1,21 @@
+<div class="alertwrapper" [ngClass]="isVisible ? '' : 'hidden'">
+  <pumpkin-lib-icon
+    class="icon"
+    [iconName]="item()?.icon?.name"
+    [iconPrefix]="item()?.icon?.prefix || 'fas'"
+  ></pumpkin-lib-icon>
+  <div class="text">
+    <h4 class="headline">{{ item()?.headline }}</h4>
+    <div [innerHTML]="item()?.description"></div>
+    @if (item()?.cta; as cta) {
+      <pumpkin-lib-link [item]="cta"></pumpkin-lib-link>
+    }
+  </div>
+  <button aria-label="{{ item()?.closinglabel }}" (click)="close()">
+    <pumpkin-lib-icon
+      class="icon"
+      [iconName]="'xmark'"
+      [iconPrefix]="'fas'"
+    ></pumpkin-lib-icon>
+  </button>
+</div>
