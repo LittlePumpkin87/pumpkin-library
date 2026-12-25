@@ -322,13 +322,47 @@ export class App {
 
   protected readonly alerts: { title: string; item: AlertItem }[] = [
     {
-      title: 'with link',
+      title: 'with link error status',
       item: {
         icon: { name: 'circle-info' },
         headline: 'New recipes',
         description: 'Ten <strong>pumpkin recipes</strong> were added this week.',
         cta: { type: 'internal', href: '/', fragment: 'alertbanner', label: 'Show recipes' },
         closinglabel: 'Close',
+        status: 'error',
+      },
+    },
+    {
+      title: 'info',
+      item: {
+        icon: { name: 'circle-info' },
+        headline: 'New recipes',
+        description: 'Ten <strong>pumpkin recipes</strong> were added this week.',
+        cta: { type: 'internal', href: '/', fragment: 'alertbanner', label: 'Show recipes' },
+        closinglabel: 'Close',
+        status: 'info',
+      },
+    },
+    {
+      title: 'success',
+      item: {
+        icon: { name: 'circle-info' },
+        headline: 'New recipes',
+        description: 'Ten <strong>pumpkin recipes</strong> were added this week.',
+        cta: { type: 'internal', href: '/', fragment: 'alertbanner', label: 'Show recipes' },
+        closinglabel: 'Close',
+        status: 'success',
+      },
+    },
+    {
+      title: 'warning',
+      item: {
+        icon: { name: 'circle-info' },
+        headline: 'New recipes',
+        description: 'Ten <strong>pumpkin recipes</strong> were added this week.',
+        cta: { type: 'internal', href: '/', fragment: 'alertbanner', label: 'Show recipes' },
+        closinglabel: 'Close',
+        status: 'warning',
       },
     },
     {

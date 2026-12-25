@@ -3,7 +3,7 @@
 ![Angular](https://img.shields.io/badge/Angular-22.3-DD0031?style=for-the-badge&logo=angular&logoColor=white)
 ![Sass](https://img.shields.io/badge/Sass-SCSS-CC6699?style=for-the-badge&logo=sass&logoColor=white)
 ![Font Awesome](https://img.shields.io/badge/Font_Awesome_Free-7.2.0-538DD7?style=for-the-badge&logo=fontawesome&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.1.0-orange?style=for-the-badge)
+![Version](https://img.shields.io/github/v/release/LittlePumpkin87/pumpkin-library?label=version&color=orange&style=for-the-badge)
 
 > Shared Angular components, color tokens and Sass mixins for my projects. An app installs it from a GitHub release, loads the default theme and overrides the colors it needs.
 
@@ -119,7 +119,7 @@ A reusable workflow checks once a week for a new release. If there is one, it op
          workspace: frontend
    ```
 
-   `workspace` is the npm workspace that has the library in `dependencies`. Leave out `with:` if the app has no workspaces.
+   `workspace` is the npm workspace that has the library in `dependencies`. `directory` is the folder with that `package.json` if it is not the repository root, e.g. `directory: client`. Leave out `with:` if neither applies.
 
 2. In the app repository: Settings → Actions → General → Workflow permissions → enable "Allow GitHub Actions to create and approve pull requests".
 

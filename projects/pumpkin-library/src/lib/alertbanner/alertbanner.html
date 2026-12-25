@@ -1,4 +1,4 @@
-<div class="alertwrapper" [ngClass]="isVisible ? '' : 'hidden'">
+<div class="alertwrapper" [ngClass]="isVisible ? '' : 'hidden'" [ngClass]="item()?.status">
   <pumpkin-lib-icon
     class="icon"
     [iconName]="item()?.icon?.name"

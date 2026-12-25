@@ -244,4 +244,10 @@ export const alertItemFields: InputReference[] = [
     type: 'string?',
     description: 'accessible name of the close button, e.g. Close',
   },
+  {
+    name: 'status',
+    type: 'string?',
+    description:
+      "'error', 'success', 'warning' or 'info': background in that status color, text in the matching text-on-… color. Without it or with another value: secondary",
+  },
 ];

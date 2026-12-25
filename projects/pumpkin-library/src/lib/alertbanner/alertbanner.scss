@@ -16,11 +16,29 @@
   @include small-desktop {
     max-width: 70dvw;
   }
+
+  &.error {
+    background-color: var(--color-error);
+    color: var(--color-text-on-error);
+  }
+  &.success {
+    background-color: var(--color-success);
+    color: var(--color-text-on-success);
+  }
+  &.warning {
+    background-color: var(--color-warning);
+    color: var(--color-text-on-warning);
+  }
+  &.info {
+    background-color: var(--color-info);
+    color: var(--color-text-on-info);
+  }
 }
 
 button {
   background-color: transparent;
   transition: all 300ms ease-in;
+  color: inherit;
   &:hover {
     transition: all 300ms ease-in;
     transform: rotate(45deg);

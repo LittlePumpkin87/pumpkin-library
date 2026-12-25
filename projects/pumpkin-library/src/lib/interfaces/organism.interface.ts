@@ -7,4 +7,5 @@ export interface AlertItem {
   description: string;
   cta?: CTA;
   closinglabel?: string;
+  status?: string;
 }
