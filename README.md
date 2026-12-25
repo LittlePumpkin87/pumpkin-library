@@ -115,8 +115,10 @@ A reusable workflow checks once a week for a new release. If there is one, it op
    jobs:
      update:
        uses: LittlePumpkin87/pumpkin-library/.github/workflows/update-check.yml@main
-       with:
-         workspace: frontend
+      #only set if project is not root
+      #with:
+        #workspace: <your-app-workspace>
+        #directory: <your-app-directory>
    ```
 
    `workspace` is the npm workspace that has the library in `dependencies`. `directory` is the folder with that `package.json` if it is not the repository root, e.g. `directory: client`. Leave out `with:` if neither applies.
@@ -160,9 +162,9 @@ docs/                     # further documentation
 - [x] Icon
 - [x] Link
 - [ ] Button
-- [ ] Card
+- [x] Card
 - [ ] Card grid with pagination
-- [ ] Alert banner
+- [x] Alert banner
 - [ ] Modal
 - [ ] Loading state
 - [ ] Error page
